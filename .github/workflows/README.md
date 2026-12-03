@@ -149,6 +149,11 @@ No workflow runs on Intel macOS. Some publish jobs run on `ubuntu-latest` on pur
 `docker buildx imagetools` cannot commit manifest lists to Docker Hub from
 Blacksmith.
 
+A fork that does not install Blacksmith has no runner for a `blacksmith-*`
+label, so a job that requests one waits for the queue timeout. Jobs that
+cannot run without it check the repository (the `canary-release` tag job) and
+skip.
+
 ---
 
 ## Regular CI: `ci.yaml`
